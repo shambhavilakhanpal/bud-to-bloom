@@ -186,3 +186,198 @@ button:disabled {
 .flower-head {
     animation: breatheGlow 4s ease-in-out infinite;
 }
+
+
+/* =================================
+   TULIP GROWTH ANIMATION
+================================= */
+
+/* Initial stem position */
+
+.stem {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    transition: stroke-dashoffset 2.5s ease-in-out;
+}
+
+/* Grow the stems */
+
+.scene.growing .stem {
+    stroke-dashoffset: 0;
+}
+
+/* Initially hide the leaves */
+
+.leaf {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: bottom right;
+    transform: scale(0);
+    transition:
+        transform 1.8s ease-in-out,
+        opacity 1.5s ease-in-out;
+}
+
+.leaf-right {
+    transform-origin: bottom left;
+}
+
+/* Unfold the leaves */
+
+.scene.leaves .leaf {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Initially hide the petals */
+
+.petal {
+    opacity: 0;
+    transform-origin: 0px 0px;
+    transform: scale(0);
+    transition:
+        transform 2.5s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.5s ease;
+}
+
+/* Create the closed bud */
+
+.scene.budding .petal {
+    opacity: 1;
+    transform: scale(0.35, 0.7);
+}
+
+/* Open the middle petal */
+
+.scene.bloomed .petal-middle {
+    transform: scale(1);
+}
+
+/* Open the back petals */
+
+.scene.bloomed .petal-back-left {
+    transform: rotate(-12deg) scale(1);
+}
+
+.scene.bloomed .petal-back-right {
+    transform: rotate(12deg) scale(1);
+}
+
+/* Open the front petals */
+
+.scene.bloomed .petal-front-left {
+    transform: rotate(-22deg) scale(1);
+    transition-delay: 0.3s;
+}
+
+.scene.bloomed .petal-front-right {
+    transform: rotate(22deg) scale(1);
+    transition-delay: 0.5s;
+}
+
+/* =================================
+   GENTLE WIND MOVEMENT
+================================= */
+
+.tulip {
+    transform-origin: 0px 0px;
+}
+
+.scene.swaying .pink-tulip {
+    animation: pinkSway 5s ease-in-out infinite;
+}
+
+.scene.swaying .blue-tulip {
+    animation: blueSway 6s ease-in-out infinite;
+}
+
+@keyframes pinkSway {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes blueSway {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(-3deg);
+    }
+}
+
+/* =================================
+   FLOATING MAGICAL PARTICLES
+================================= */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.particle {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50%;
+    background: var(--particle-color);
+    box-shadow:
+        0 0 6px var(--particle-color),
+        0 0 12px var(--particle-color);
+    opacity: 0;
+    animation: floatUp var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0;
+    }
+
+    25% {
+        opacity: 0.9;
+    }
+
+    75% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translate(var(--drift), -450px) scale(0.2);
+        opacity: 0;
+    }
+}
+
+
+/* SVG animation corrections */
+
+.petal {
+    transform-box: view-box;
+    transform-origin: 0px 0px;
+}
+
+.leaf-left {
+    transform-box: view-box;
+    transform-origin: -6px -85px;
+}
+
+.leaf-right {
+    transform-box: view-box;
+    transform-origin: -8px -145px;
+}
+
+.tulip {
+    transform-box: view-box;
+    transform-origin: 0px 0px;
+}
+
+.scene.bloomed .petal {
+    opacity: 1;
+}

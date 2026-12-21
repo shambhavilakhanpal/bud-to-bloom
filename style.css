@@ -1,0 +1,188 @@
+
+/* Reset default browser styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Website background */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(
+        ellipse at bottom,
+        #19352e,
+        #080d19 75%
+    );
+    color: #ffffff;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* Main container */
+.garden {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+/* Website heading */
+h1 {
+    font-size: 42px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    color: #ffc9df;
+}
+
+/* Subtitle */
+p {
+    margin-top: 12px;
+    color: #a9b8b2;
+    font-style: italic;
+}
+
+/* Flower animation area */
+.scene {
+    position: relative;
+    width: min(350px, 90vw);
+    height: 420px;
+    margin: 20px auto;
+}
+
+/* Button container */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Button styling */
+button {
+    padding: 12px 22px;
+    border: 1px solid #e99abb;
+    border-radius: 25px;
+    background: transparent;
+    color: #ffc9df;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Button hover animation */
+button:hover {
+    background: #ffc9df;
+    color: #17221d;
+    box-shadow: 0 0 20px #ffc9df55;
+    transform: translateY(-3px);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+    transform: none;
+}
+
+
+/* =================================
+   TULIP DESIGN
+================================= */
+
+.scene {
+    width: min(500px, 95vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.flower-art {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    position: relative;
+    z-index: 2;
+}
+
+/* Pink tulip colours */
+
+.pink-tulip {
+    --glow: #ff58ad;
+    --edge: #ffd1eb;
+    --petal-fill: url(#pinkGradient);
+}
+
+/* Blue tulip colours */
+
+.blue-tulip {
+    --glow: #42baff;
+    --edge: #c9f5ff;
+    --petal-fill: url(#blueGradient);
+}
+
+/* Petal appearance */
+
+.petal {
+    fill: var(--petal-fill);
+    stroke: var(--edge);
+    stroke-width: 0.9;
+    stroke-opacity: 0.85;
+}
+
+/* Glowing flower heads */
+
+.flower-head {
+    filter:
+        drop-shadow(0 0 5px var(--glow))
+        drop-shadow(0 0 15px var(--glow))
+        drop-shadow(0 0 25px var(--glow));
+}
+
+/* Glowing stems */
+
+.stem {
+    filter: drop-shadow(0 0 5px #38e99b);
+}
+
+/* Glowing leaves */
+
+.leaf {
+    stroke: #7affc1;
+    stroke-width: 0.5;
+    filter: drop-shadow(0 0 7px #25c98588);
+}
+
+/* Soft lighting beneath the flowers */
+
+.ground {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    width: 65%;
+    height: 30px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #49dca2;
+    filter: blur(25px);
+    opacity: 0.3;
+    z-index: 1;
+}
+
+/* Gentle pulsating glow */
+
+@keyframes breatheGlow {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 5px var(--glow))
+            drop-shadow(0 0 12px var(--glow));
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 10px var(--glow))
+            drop-shadow(0 0 28px var(--glow));
+    }
+}
+
+.flower-head {
+    animation: breatheGlow 4s ease-in-out infinite;
+}

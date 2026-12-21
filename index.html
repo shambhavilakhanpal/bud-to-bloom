@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bud to Bloom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="garden">
+
+        <h1>Bud to Bloom</h1>
+        <p>Beautiful things take time to grow.</p>
+
+        <div class="scene" id="scene">
+
+            <div class="particles" id="particles"></div>
+
+            <svg class="flower-art" viewBox="0 0 500 500">
+
+                <defs>
+
+                    <!-- Pink petal gradient -->
+                    <linearGradient id="pinkGradient" x1="0%" y1="100%" x2="30%" y2="0%">
+                        <stop offset="0%" stop-color="#9c145b"/>
+                        <stop offset="45%" stop-color="#f15ba5"/>
+                        <stop offset="100%" stop-color="#ffd9ef"/>
+                    </linearGradient>
+
+                    <!-- Blue petal gradient -->
+                    <linearGradient id="blueGradient" x1="0%" y1="100%" x2="30%" y2="0%">
+                        <stop offset="0%" stop-color="#1648ad"/>
+                        <stop offset="45%" stop-color="#459dff"/>
+                        <stop offset="100%" stop-color="#d4faff"/>
+                    </linearGradient>
+
+                    <!-- Green leaf gradient -->
+                    <linearGradient id="greenGradient">
+                        <stop offset="0%" stop-color="#075c42"/>
+                        <stop offset="100%" stop-color="#6affbd"/>
+                    </linearGradient>
+
+                    <!-- Reusable tulip shape -->
+                    <g id="tulipShape">
+
+                        <path class="stem"
+                            d="M0 0 Q-15 -130 0 -270"
+                            fill="none"
+                            stroke="url(#greenGradient)"
+                            stroke-width="6"
+                            stroke-linecap="round"/>
+
+                        <path class="leaf leaf-left"
+                            d="M-6 -85 Q-100 -100 -90 -210
+                               Q-10 -175 -6 -85"
+                            fill="url(#greenGradient)"/>
+
+                        <path class="leaf leaf-right"
+                            d="M-8 -145 Q80 -180 85 -235
+                               Q10 -225 -8 -145"
+                            fill="url(#greenGradient)"/>
+
+                        <g class="flower-head" transform="translate(0 -270)">
+
+                            <!-- Back petals -->
+                            <path class="petal petal-back-left"
+                                d="M0 0 C-55 -10 -65 -75 -40 -115
+                                   Q-5 -100 0 0"/>
+
+                            <path class="petal petal-back-right"
+                                d="M0 0 C55 -10 65 -75 40 -115
+                                   Q5 -100 0 0"/>
+
+                            <!-- Middle petal -->
+                            <path class="petal petal-middle"
+                                d="M0 0 C-40 -25 -35 -100 0 -135
+                                   C35 -100 40 -25 0 0"/>
+
+                            <!-- Front petals -->
+                            <path class="petal petal-front-left"
+                                d="M0 0 C-50 -5 -65 -60 -55 -95
+                                   Q-5 -85 0 0"/>
+
+                            <path class="petal petal-front-right"
+                                d="M0 0 C50 -5 65 -60 55 -95
+                                   Q5 -85 0 0"/>
+
+                        </g>
+
+                    </g>
+
+                </defs>
+
+                <!-- Pink tulip -->
+                <g transform="translate(170 465) rotate(-9) scale(0.95)">
+                    <g class="tulip pink-tulip">
+                        <use href="#tulipShape"/>
+                    </g>
+                </g>
+
+                <!-- Blue tulip -->
+                <g transform="translate(310 465) rotate(9) scale(1.05)">
+                    <g class="tulip blue-tulip">
+                        <use href="#tulipShape"/>
+                    </g>
+                </g>
+
+            </svg>
+
+            <div class="ground"></div>
+
+        </div>
+
+        <div class="controls">
+            <button id="bloomBtn">Let it Bloom</button>
+            <button id="resetBtn">Start Again</button>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

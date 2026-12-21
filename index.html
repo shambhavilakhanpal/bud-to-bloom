@@ -10,6 +10,8 @@
 
 <body>
 
+    <div class="stars" id="stars" aria-hidden="true"></div>
+
     <main class="garden">
 
         <h1>Bud to Bloom</h1>
@@ -19,7 +21,7 @@
 
             <div class="particles" id="particles"></div>
 
-            <svg class="flower-art" viewBox="0 0 500 500">
+            <svg class="flower-art" viewBox="-50 -80 600 600">
 
                 <defs>
 
@@ -46,21 +48,26 @@
                     <!-- Reusable tulip shape -->
                     <g id="tulipShape">
 
-                        <path class="stem" d="M0 0 C-12 -85 -18 -190 0 -270" fill="none" stroke="url(#greenGradient)"
+                        <!-- Longer curved stem -->
+                        <path class="stem" d="M0 0 C-12 -120 -18 -270 0 -360" fill="none" stroke="url(#greenGradient)"
                             stroke-width="6" stroke-linecap="round" />
 
-                        <path class="leaf leaf-left" d="M-6 -85 Q-100 -100 -90 -210
-                               Q-10 -175 -6 -85" fill="url(#greenGradient)" />
+                        <!-- Slimmer left leaf -->
+                        <path class="leaf leaf-left" d="M-6 -85 Q-65 -125 -65 -200
+                               Q-8 -165 -6 -85" fill="url(#greenGradient)" />
 
-                        <path class="leaf leaf-right" d="M-8 -145 Q80 -180 85 -235
-                               Q10 -225 -8 -145" fill="url(#greenGradient)" />
+                        <!-- Slimmer right leaf -->
+                        <path class="leaf leaf-right" d="M-8 -145 Q55 -185 60 -235
+                               Q8 -210 -8 -145" fill="url(#greenGradient)" />
 
-                        <g class="flower-head" transform="translate(0 -270)">
+                        <!-- Flower head -->
+                        <g class="flower-head" transform="translate(0 -360)">
 
-                            <!-- Back petals -->
+                            <!-- Back left petal -->
                             <path class="petal petal-back-left" d="M0 0 C-55 -10 -65 -75 -40 -115
                                    Q-5 -100 0 0" />
 
+                            <!-- Back right petal -->
                             <path class="petal petal-back-right" d="M0 0 C55 -10 65 -75 40 -115
                                    Q5 -100 0 0" />
 
@@ -68,19 +75,33 @@
                             <path class="petal petal-middle" d="M0 0 C-40 -25 -35 -100 0 -135
                                    C35 -100 40 -25 0 0" />
 
-                            <!-- Front petals -->
+                            <!-- Front left petal -->
                             <path class="petal petal-front-left" d="M0 0 C-50 -5 -65 -60 -55 -95
                                    Q-5 -85 0 0" />
 
+                            <!-- Front right petal -->
                             <path class="petal petal-front-right" d="M0 0 C50 -5 65 -60 55 -95
                                    Q5 -85 0 0" />
+
+
+                            <!-- Decorative petal veins -->
+                            <g class="petal-veins" fill="none">
+
+                                <path d="M0 -5 Q-12 -55 0 -115" />
+
+                                <path d="M0 -10 Q12 -60 0 -115" />
+
+                                <path d="M-2 -5 Q-35 -35 -65 -60" />
+
+                                <path d="M2 -5 Q35 -35 65 -60" />
+
+                            </g>
 
                         </g>
 
                     </g>
 
                 </defs>
-
 
                 <!-- Pink tulip -->
                 <g transform="translate(170 465) rotate(27) scale(0.95)">

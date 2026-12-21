@@ -381,3 +381,24 @@ button:disabled {
 .scene.bloomed .petal {
     opacity: 1;
 }
+
+
+@keyframes pinkSway {
+    0%, 100% {
+        transform: rotate(-1deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+@keyframes blueSway {
+    0%, 100% {
+        transform: rotate(1deg);
+    }
+
+    50% {
+        transform: rotate(-2deg);
+    }
+}
